@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Trunk | Rooftop Café & Bar · Mathura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F7F0E6;
+    --cream-2:#F0E6D4;
+    --rust:#BF6A2E;
+    --rust-dark:#A85623;
+    --brown:#2B1710;
+    --brown-2:#4A2A1A;
+    --ink:#2B2018;
+    --muted:#8A7A68;
+    --card:#FBF6EE;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Jost',sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{font-family:'Playfair Display',serif;}
+  em{font-style:italic;color:var(--rust);}
+  a{text-decoration:none;color:inherit;}
+  img{max-width:100%;display:block;}
+  .container{max-width:1100px;margin:0 auto;padding:0 24px;}
+  .eyebrow{
+    letter-spacing:4px;text-transform:uppercase;font-size:12px;color:var(--muted);font-weight:500;
+  }
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:16px 30px;border-radius:6px;font-weight:500;font-size:15px;
+    cursor:pointer;border:1px solid transparent;transition:.25s ease;letter-spacing:.3px;
+  }
+  .btn-primary{background:var(--rust);color:#fff;}
+  .btn-primary:hover{background:var(--rust-dark);}
+  .btn-outline{background:transparent;border-color:rgba(255,255,255,.55);color:#fff;}
+  .btn-outline:hover{background:rgba(255,255,255,.12);}
+  .btn-outline-dark{background:transparent;border-color:var(--rust);color:var(--rust);}
+  .btn-outline-dark:hover{background:var(--rust);color:#fff;}
+  .btn-light{background:#F7F0E6;color:var(--ink);}
+  .btn-light:hover{background:#fff;}
+
+  /* HEADER */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:var(--cream);
+    border-bottom:1px solid rgba(0,0,0,.06);
+  }
+  .nav-wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 24px;max-width:1100px;margin:0 auto;
+  }
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand-mark{
+    width:42px;height:42px;border-radius:8px;background:var(--rust);
+    display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;flex-shrink:0;
+  }
+  .brand-text h1{font-size:20px;line-height:1.1;font-weight:700;}
+  .brand-text span{
+    display:block;font-size:10px;letter-spacing:2.5px;color:var(--muted);
+    text-transform:uppercase;margin-top:2px;
+  }
+  .nav-links{display:flex;align-items:center;gap:34px;}
+  .nav-links a{font-size:14.5px;font-weight:500;color:var(--ink);position:relative;}
+  .nav-links a:hover{color:var(--rust);}
+  .nav-cta{display:flex;align-items:center;gap:14px;}
+  .burger{
+    display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px;
+  }
+  .burger span{width:24px;height:2px;background:var(--ink);display:block;}
+  .mobile-menu{
+    display:none;flex-direction:column;background:var(--cream);
+    border-top:1px solid rgba(0,0,0,.06);
+  }
+  .mobile-menu a{padding:14px 24px;border-bottom:1px solid rgba(0,0,0,.06);font-size:15px;}
+  .mobile-menu.open{display:flex;}
+  @media(max-width:860px){
+    .nav-links,.nav-cta .btn-outline-dark{display:none;}
+    .burger{display:flex;}
+  }
+
+  /* HERO */
+  .hero{
+    position:relative;min-height:88vh;display:flex;align-items:flex-end;
+    background:linear-gradient(180deg,rgba(30,15,8,.35),rgba(20,10,5,.82)),
+      url('https://images.unsplash.com/photo-1544148103-0773bf10d330?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+    color:#fff;padding:110px 0 70px;
+  }
+  .hero-inner{max-width:720px;}
+  .hero .eyebrow{color:rgba(255,255,255,.75);margin-bottom:18px;}
+  .hero h2{
+    font-size:52px;line-height:1.08;font-weight:700;margin-bottom:6px;
+  }
+  .hero h2 em{display:block;color:#E8935A;font-weight:600;}
+  .hero p{
+    font-size:16.5px;line-height:1.7;color:rgba(255,255,255,.85);
+    margin:22px 0 34px;max-width:560px;
+  }
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:60px;}
+  .hero-scroll{
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+    font-size:11px;letter-spacing:3px;color:rgba(255,255,255,.6);
+  }
+  @media(max-width:600px){
+    .hero h2{font-size:38px;}
+  }
+
+  /* FEATURES */
+  .features{background:var(--rust);color:#fff;padding:90px 0;}
+  .feature-grid{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:50px 40px;text-align:center;
+  }
+  .feature-icon{
+    width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.18);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 22px;font-size:28px;
+  }
+  .feature-grid h3{font-size:22px;margin-bottom:12px;font-weight:600;}
+  .feature-grid p{font-size:14.5px;line-height:1.7;color:rgba(255,255,255,.82);max-width:280px;margin:0 auto;}
+  @media(min-width:760px){.feature-grid{grid-template-columns:repeat(4,1fr);}}
+
+  /* STORY */
+  .story{padding:100px 0;background:var(--cream);}
+  .story-top{max-width:640px;margin-bottom:36px;}
+  .story-top h2{font-size:42px;line-height:1.2;font-weight:700;margin-top:10px;}
+  .story-body{display:grid;gap:60px;grid-template-columns:1fr;}
+  .story-text p{font-size:15.5px;line-height:1.85;color:#5b4c3d;margin-bottom:22px;}
+  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px;}
+  .stat{border-top:2px solid var(--rust);padding-top:14px;}
+  .stat b{display:block;font-family:'Playfair Display',serif;font-size:30px;color:var(--rust);}
+  .stat span{font-size:13px;color:var(--muted);}
+  @media(min-width:860px){.story-body{grid-template-columns:1.1fr .9fr;align-items:start;}}
+  .story-img{border-radius:12px;overflow:hidden;height:340px;}
+  .story-img img{width:100%;height:100%;object-fit:cover;}
+
+  /* MENU */
+  .menu{padding:100px 0;background:var(--cream-2);}
+  .menu-head{text-align:center;max-width:600px;margin:0 auto 50px;}
+  .menu-head h2{font-size:40px;margin-top:10px;}
+  .menu-head p{color:#6b5c4a;margin-top:14px;font-size:15px;}
+  .tabs{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:44px;}
+  .tab{
+    padding:14px 26px;border-radius:30px;background:var(--card);border:1px solid rgba(0,0,0,.08);
+    font-size:14.5px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:8px;
+    color:var(--ink);transition:.2s;
+  }
+  .tab.active{background:var(--rust);color:#fff;border-color:var(--rust);}
+  .menu-list{max-width:700px;margin:0 auto;background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(60,30,10,.06);}
+  .menu-item{
+    display:flex;justify-content:space-between;gap:20px;padding:26px 30px;
+    border-bottom:1px solid rgba(0,0,0,.06);
+  }
+  .menu-item:last-child{border-bottom:none;}
+  .menu-item-left{display:flex;gap:14px;}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--rust);margin-top:9px;flex-shrink:0;}
+  .menu-item h4{font-size:18px;font-family:'Playfair Display',serif;margin-bottom:6px;}
+  .menu-item p{font-size:14px;color:#78685a;line-height:1.6;max-width:400px;}
+  .menu-price{font-family:'Playfair Display',serif;color:var(--rust);font-weight:700;font-size:17px;white-space:nowrap;}
+  .menu-tabpanel{display:none;}
+  .menu-tabpanel.active{display:block;}
+  .menu-downloads{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:44px;}
+  .menu-note{text-align:center;font-size:13px;color:var(--muted);margin-top:16px;font-family:monospace;letter-spacing:.3px;}
+
+  /* GALLERY */
+  .gallery{padding:100px 0;background:var(--cream);}
+  .gallery-head{text-align:center;max-width:600px;margin:0 auto 46px;}
+  .gallery-head h2{font-size:40px;margin-top:10px;}
+  .gallery-grid{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:18px;
+  }
+  .gallery-grid .g-wide{grid-column:1/-1;height:280px;}
+  .gallery-grid .g-item{height:220px;border-radius:12px;overflow:hidden;}
+  .gallery-grid img{width:100%;height:100%;object-fit:cover;transition:.4s;}
+  .gallery-grid .g-item:hover img{transform:scale(1.05);}
+  .quote-card{
+    background:var(--brown-2);color:#fff;border-radius:12px;padding:34px 28px;
+    display:flex;flex-direction:column;justify-content:center;height:220px;
+  }
+  .quote-card .qmark{font-size:26px;opacity:.5;margin-bottom:10px;}
+  .quote-card p{font-family:'Playfair Display',serif;font-style:italic;font-size:21px;line-height:1.4;margin-bottom:16px;}
+  .quote-card span{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.6);}
+  .ig-link{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    border:1px solid var(--rust);color:var(--rust);border-radius:10px;
+    padding:22px;margin-top:32px;font-weight:500;font-size:15px;
+  }
+  @media(min-width:700px){.gallery-grid{grid-template-columns:repeat(3,1fr);}}
+
+  /* TESTIMONIALS */
+  .testimonials{padding:100px 0;background:var(--cream-2);}
+  .test-head{text-align:center;max-width:600px;margin:0 auto 14px;}
+  .test-head h2{font-size:40px;margin-top:10px;}
+  .test-sub{text-align:center;color:var(--muted);font-size:14px;margin-bottom:48px;}
+  .test-grid{display:grid;gap:26px;grid-template-columns:1fr;max-width:920px;margin:0 auto;}
+  @media(min-width:760px){.test-grid{grid-template-columns:repeat(3,1fr);}}
+  .test-card{
+    background:var(--card);border-radius:14px;padding:30px;box-shadow:0 8px 24px rgba(60,30,10,.05);
+    display:flex;flex-direction:column;
+  }
+  .stars{color:var(--rust);letter-spacing:2px;margin-bottom:16px;font-size:15px;}
+  .test-card p{font-size:15px;line-height:1.7;color:#4d4034;margin-bottom:22px;flex:1;}
+  .test-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(0,0,0,.07);padding-top:16px;font-size:13px;}
+  .test-foot b{font-weight:600;}
+  .test-foot span{color:var(--muted);font-family:monospace;}
+
+  /* RESERVE */
+  .reserve{padding:100px 0;background:var(--cream);}
+  .reserve-grid{display:grid;gap:50px;grid-template-columns:1fr;}
+  @media(min-width:900px){.reserve-grid{grid-template-columns:.9fr 1.1fr;}}
+  .reserve-info h2{font-size:40px;margin:10px 0 18px;}
+  .reserve-info p{color:#6b5c4a;font-size:15.5px;line-height:1.8;margin-bottom:34px;max-width:440px;}
+  .info-row{display:flex;gap:16px;align-items:flex-start;margin-bottom:24px;}
+  .info-icon{
+    width:46px;height:46px;border-radius:10px;background:var(--cream-2);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:19px;color:var(--rust);
+  }
+  .info-row .lbl{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+  .info-row .val{font-weight:600;font-size:15px;}
+
+  .form-card{
+    background:var(--card);border-radius:16px;padding:36px;box-shadow:0 12px 40px rgba(60,30,10,.08);
+  }
+  .form-card h3{font-size:24px;margin-bottom:26px;}
+  .field{margin-bottom:20px;}
+  .field label{
+    display:block;font-size:11.5px;letter-spacing:2px;text-transform:uppercase;
+    color:var(--muted);margin-bottom:8px;font-weight:500;
+  }
+  .field input,.field select,.field textarea{
+    width:100%;padding:14px 16px;border-radius:8px;border:1px solid rgba(0,0,0,.12);
+    background:var(--cream-2);font-family:'Jost',sans-serif;font-size:14.5px;color:var(--ink);
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{
+    outline:2px solid var(--rust);outline-offset:1px;background:#fff;
+  }
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media(max-width:520px){.field-row{grid-template-columns:1fr;}}
+  .form-card .btn{width:100%;margin-top:8px;padding:16px;}
+
+  /* MAP / VISIT */
+  .visit{padding:100px 0;background:var(--cream-2);}
+  .visit-head{text-align:center;max-width:600px;margin:0 auto 40px;}
+  .visit-head h2{font-size:40px;margin-top:10px;}
+  .map-frame{
+    border-radius:14px;overflow:hidden;height:340px;margin-bottom:36px;
+    border:1px solid rgba(0,0,0,.08);
+  }
+  .map-frame iframe{width:100%;height:100%;border:0;}
+  .visit-cards{display:grid;gap:20px;grid-template-columns:1fr;margin-bottom:40px;}
+  @media(min-width:760px){.visit-cards{grid-template-columns:1fr 1fr;}}
+  .visit-card{
+    background:var(--card);border-radius:14px;padding:28px;display:flex;gap:16px;
+    box-shadow:0 8px 24px rgba(60,30,10,.05);
+  }
+  .visit-card .val{font-size:15px;line-height:1.7;}
+  .visit-card .val b{display:block;}
+  .hours-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.07);font-size:14.5px;}
+  .hours-row:last-child{border-bottom:none;}
+  .hours-card{background:var(--card);border-radius:14px;padding:28px;margin-bottom:36px;box-shadow:0 8px 24px rgba(60,30,10,.05);}
+  .hours-card .lbl{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:14px;}
+
+  /* CTA BANNER */
+  .cta-banner{
+    position:relative;padding:120px 0;text-align:left;color:#fff;
+    background:linear-gradient(180deg,rgba(20,10,5,.55),rgba(20,10,5,.85)),
+      url('https://images.unsplash.com/photo-1470337458703-46ad1756a187?q=80&w=1600&auto=format&fit=crop') center/cover;
+  }
+  .cta-banner h2{font-size:38px;line-height:1.25;margin-bottom:18px;}
+  .cta-banner p{color:rgba(255,255,255,.8);font-size:15px;max-width:480px;line-height:1.7;}
+
+  /* FOOTER */
+  footer{background:var(--brown);color:rgba(255,255,255,.85);padding:80px 0 30px;}
+  .footer-top{display:grid;gap:44px;grid-template-columns:1fr;margin-bottom:50px;}
+  @media(min-width:860px){.footer-top{grid-template-columns:1.3fr 1fr 1fr;}}
+  .footer-brand h3{color:#fff;font-size:22px;margin-bottom:6px;}
+  .footer-brand .tag{color:rgba(255,255,255,.5);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:18px;}
+  .footer-brand p{font-size:14px;line-height:1.7;color:rgba(255,255,255,.6);margin-bottom:22px;max-width:320px;}
+  .soc-row{display:flex;gap:12px;}
+  .soc{
+    width:40px;height:40px;border:1px solid rgba(255,255,255,.25);border-radius:8px;
+    display:flex;align-items:center;justify-content:center;font-size:16px;
+  }
+  footer h4{color:rgba(255,255,255,.5);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;font-weight:500;}
+  footer .flinks a{display:block;font-size:14.5px;padding:9px 0;color:rgba(255,255,255,.82);}
+  footer .flinks a:hover{color:var(--rust);}
+  .fcontact p{font-size:14.5px;line-height:1.9;color:rgba(255,255,255,.8);margin-bottom:6px;}
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,.12);padding-top:26px;
+    display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:rgba(255,255,255,.45);
+  }
+
+  /* CHAT BUBBLE */
+  .chat-fab{
+    position:fixed;bottom:24px;right:24px;width:56px;height:56px;border-radius:50%;
+    background:#25D366;display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:24px;box-shadow:0 8px 20px rgba(0,0,0,.25);z-index:60;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <a href="#" class="brand">
+      <div class="brand-mark">🧳</div>
+      <div class="brand-text">
+        <h1>The Trunk</h1>
+        <span>Rooftop Café &amp; Bar · Mathura</span>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reserve">Reservations</a>
+      <a href="#visit">Visit Us</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#reserve" class="btn btn-outline-dark">Book a Table</a>
+      <button class="burger" id="burgerBtn" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about">About</a>
+    <a href="#menu">Menu</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#reserve">Reservations</a>
+    <a href="#visit">Visit Us</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-inner">
+    <p class="eyebrow">4th Floor · Maholi Road, Mathura Bypass · Open 12 Noon – 12 Midnight</p>
+    <h2>Dine Above<em>Mathura's Skyline</em></h2>
+    <p>Mathura's premier rooftop café &amp; restro bar — fine dining, craft drinks, live DJ nights and open-sky views on the 4th floor.</p>
+    <div class="hero-actions">
+      <a href="#reserve" class="btn btn-primary">Book a Table</a>
+      <a href="#menu" class="btn btn-outline">View Menu</a>
+    </div>
+    <div class="hero-scroll">EXPLORE<span>⌄</span></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="container feature-grid">
+    <div>
+      <div class="feature-icon">🎵</div>
+      <h3>DJ Nights</h3>
+      <p>Live DJ, percussion artists &amp; dance performances every weekend</p>
+    </div>
+    <div>
+      <div class="feature-icon">🍽️</div>
+      <h3>Multi-Cuisine</h3>
+      <p>Rich Indian curries to delicate Italian pastas, all under open sky</p>
+    </div>
+    <div>
+      <div class="feature-icon">📍</div>
+      <h3>Rooftop Views</h3>
+      <p>Panoramic views of Mathura from our 4th-floor open-air terrace</p>
+    </div>
+    <div>
+      <div class="feature-icon">☕</div>
+      <h3>Craft Beverages</h3>
+      <p>Signature cocktails, mocktails, and artisanal coffees brewed fresh</p>
+    </div>
+  </div>
+</section>
+
+<!-- STORY / ABOUT -->
+<section class="story" id="about">
+  <div class="container">
+    <div class="story-top">
+      <p class="eyebrow">Our Story</p>
+      <h2>Mathura's Rooftop <em>Fine Dining Experience</em></h2>
+    </div>
+    <div class="story-body">
+      <div class="story-text">
+        <p>Perched on the 4th floor above the Royal Enfield showroom on Maholi Road, The Trunk is Mathura's most talked-about rooftop destination — a place where fine dining meets high-energy nightlife under an open sky.</p>
+        <p>Our kitchen brings together the best of Indian and continental cuisine — from rich paneer tikkas to delicate Italian pastas — crafted fresh every day using quality ingredients. Every dish is made to impress.</p>
+        <p>By night, The Trunk transforms: DJ sets, Russian belly dance, percussion artists, and panoramic views of Mathura's glittering skyline. Private cabins available for intimate evenings.</p>
+        <div class="stat-row">
+          <div class="stat"><b>4.5 ★</b><span>Google Rating</span></div>
+          <div class="stat"><b>4.4 ★</b><span>1361+ Reviews</span></div>
+          <div class="stat"><b>4th Floor</b><span>Open-Sky Rooftop</span></div>
+        </div>
+      </div>
+      <div class="story-img">
+        <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=900&auto=format&fit=crop" alt="Rooftop DJ lighting at The Trunk">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="container">
+    <div class="menu-head">
+      <p class="eyebrow">What We Serve</p>
+      <h2>Our <em>Menu</em></h2>
+      <p>Multi-cuisine kitchen — Indian, Italian &amp; more, fresh to order every day.</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="sips">☕ Café Sips</button>
+      <button class="tab" data-tab="bites">🍴 Bites &amp; Plates</button>
+      <button class="tab" data-tab="sweets">🎂 Sweet Endings</button>
+    </div>
+
+    <div class="menu-tabpanel active" id="sips">
+      <div class="menu-list">
+        <div class="menu-item">
+          <div class="menu-item-left"><span class="dot"></span>
+            <div><h4>Masala Chai</h4><p>Freshly brewed with whole spices, cardamom &amp; ginger root</p></div>
+          </div>
+          <div class="menu-price">₹60</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-left"><span class="dot"></span>
+            <div><h4>Cold Coffee</h4><p>Blended espresso with chilled milk &amp; caramel drizzle</p></div>
+          </div>
+          <div class="menu-price">₹120</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-left"><span class="dot"></span>
+            <div><h4>Filter Coffee</h4><p>South Indian decoction, served piping hot with frothed milk</p></div>
+          </div>
+          <div class="menu-price">₹70</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-left"><span class="dot"></span>
+            <div><h4>Mango Lassi</h4><p>Thick Alphonso mango pulp with chilled curd &amp; a pinch of cardamom</p></div>
+          </div>
+          <div class="menu-price">₹100</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-left"><span class="dot"></span>
+            <div><h4>Iced Lemon Tea</h4><p>Chilled black tea with fresh lemon, mint &amp; a touch of honey</p></div>
+          </div>
+          <div class="menu-price">₹90</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-tabpanel" id="bites">
+      <div class="menu-list">
+        <div class="menu-item">
+          <div class="menu-item-left"><span class="dot"></span>
+            <div><h4>Tandoori Paneer Tikka</h4><p>Charcoal-smoked cottage cheese marinated in yogurt &amp; spices</p></div>
+          </div>
+          <div class="menu-price">₹280</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-left"><span class="dot"></span>
+            <div><h4>Peri Peri Grilled Prawns</h4><p>Jumbo prawns flame-grilled with peri peri butter glaze</p></div>
+          </div>
+          <div class="menu-price">₹420</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-left"><span class="dot"></span>
+            <div><h4>Truffle Mushroom Risotto</h4><p>Creamy arborio rice, wild mushrooms &amp; truffle oil</p></div>
+          </div>
+          <div class="menu-price">₹340</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-left"><span class="dot"></span>
+            <div><h4>Dal Makhani</h4><p>Slow-cooked black lentils simmered overnight with cream &amp; butter</p></div>
+          </div>
+          <div class="menu-price">₹240</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-left"><span class="dot"></span>
+            <div><h4>Wood-Fired Margherita</h4><p>San Marzano tomato, fresh mozzarella &amp; basil on a thin crust</p></div>
+          </div>
+          <div class="menu-price">₹310</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-tabpanel" id="sweets">
+      <div class="menu-list">
+        <div class="menu-item">
+          <div class="menu-item-left"><span class="dot"></span>
+            <div><h4>Brownie Sundae</h4><p>Warm chocolate brownie, vanilla ice cream &amp; hot fudge</p></div>
+          </div>
+          <div class="menu-price">₹220</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-left"><span class="dot"></span>
+            <div><h4>Kulfi Falooda</h4><p>Saffron kulfi layered with vermicelli, rose syrup &amp; basil seeds</p></div>
+          </div>
+          <div class="menu-price">₹180</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-left"><span class="dot"></span>
+            <div><h4>Gulab Jamun Cheesecake</h4><p>A fusion classic — cardamom cheesecake with warm gulab jamun</p></div>
+          </div>
+          <div class="menu-price">₹250</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-downloads">
+      <a href="#" class="btn btn-primary">📄 Download Food Menu (PDF)</a>
+      <a href="#" class="btn btn-outline-dark">📄 Download Bar Menu (PDF)</a>
+    </div>
+    <p class="menu-note">* Prices are indicative. Taxes applicable. Full menu available in-store.</p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="gallery-head">
+      <p class="eyebrow">A Glimpse Inside</p>
+      <h2>The <em>Trunk</em> in Pictures</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="g-item g-wide"><img src="https://images.unsplash.com/photo-1559847844-5315695dadae?q=80&w=1200&auto=format&fit=crop" alt="Grilled prawns"></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?q=80&w=700&auto=format&fit=crop" alt="Rooftop lounge seating"></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=700&auto=format&fit=crop" alt="Neon lit rooftop bar"></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?q=80&w=700&auto=format&fit=crop" alt="Plated dish"></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?q=80&w=700&auto=format&fit=crop" alt="Bartenders at the bar"></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1559847844-5315695dadae?q=80&w=700&auto=format&fit=crop" alt="Steamed dumplings platter"></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=700&auto=format&fit=crop" alt="The Trunk signage at night"></div>
+      <div class="quote-card">
+        <div class="qmark">🧳</div>
+        <p>"Eat well. Drink well. Live above it all."</p>
+        <span>— The Trunk, Mathura</span>
+      </div>
+    </div>
+    <a href="#" class="ig-link">📷 See More on Instagram @thetrunkmathura</a>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <div class="test-head">
+      <p class="eyebrow">Guest Stories</p>
+      <h2>What Guests <em>Say</em></h2>
+    </div>
+    <p class="test-sub">4.5 ★ on Google · 4.4 ★ with 1,361+ reviews</p>
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p>"The rooftop ambience is unreal — open sky, great music, and the paneer tikka was absolutely smoky and perfect. Best evening in Mathura!"</p>
+        <div class="test-foot"><b>Priya Sharma</b><span>March 2024</span></div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p>"Came for the DJ night and stayed for the food. Brownie Sundae and Cold Coffee are a must. The views of the highway from the 4th floor are stunning."</p>
+        <div class="test-foot"><b>Rohit Agarwal</b><span>January 2024</span></div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★☆</div>
+        <p>"Loved the vibe — private cabins, great lighting, and attentive staff. The Kulfi Falooda was divine. Perfect for a date night in Mathura."</p>
+        <div class="test-foot"><b>Meena Gupta</b><span>April 2024</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVE -->
+<section class="reserve" id="reserve">
+  <div class="container reserve-grid">
+    <div class="reserve-info">
+      <p class="eyebrow">Reserve a Spot</p>
+      <h2>Book a <em>Table</em></h2>
+      <p>Walk-ins are always welcome. For groups of 4 or more, or for private cabin bookings, please call or WhatsApp us and we'll confirm within the hour.</p>
+
+      <div class="info-row">
+        <div class="info-icon">📞</div>
+        <div><div class="lbl">Call / WhatsApp</div><div class="val">+91 78955 76408 | +91 73023 54560</div></div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">🕐</div>
+        <div><div class="lbl">Open Daily</div><div class="val">12:00 Noon – 12:00 Midnight</div></div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">📍</div>
+        <div><div class="lbl">Location</div><div class="val">4th Floor, Above Royal Enfield Showroom, Maholi–Mathura, UP 281001</div></div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h3>Table Reservation</h3>
+      <form onsubmit="event.preventDefault(); alert('Thank you! We will confirm your reservation shortly.');">
+        <div class="field">
+          <label>Your Name *</label>
+          <input type="text" placeholder="Ramesh Sharma" required>
+        </div>
+        <div class="field">
+          <label>Phone *</label>
+          <input type="tel" placeholder="+91 98765 43210" required>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Date *</label>
+            <input type="date" required>
+          </div>
+          <div class="field">
+            <label>Guests</label>
+            <select>
+              <option>1 Guest</option>
+              <option selected>2 Guests</option>
+              <option>3 Guests</option>
+              <option>4 Guests</option>
+              <option>5+ Guests</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Special Requests</label>
+          <textarea rows="3" placeholder="Private cabin, birthday celebration, dietary needs..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">✈ Confirm Reservation</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT / MAP -->
+<section class="visit" id="visit">
+  <div class="container">
+    <div class="visit-head">
+      <p class="eyebrow">Find Your Way</p>
+      <h2>Come <em>Visit Us</em></h2>
+    </div>
+
+    <div class="map-frame">
+      <iframe src="https://www.google.com/maps?q=The+Trunk+Rooftop+Mathura&output=embed" loading="lazy" allowfullscreen title="Map to The Trunk Mathura"></iframe>
+    </div>
+
+    <div class="visit-cards">
+      <div class="visit-card">
+        <div class="info-icon">📍</div>
+        <div class="val"><b>Address</b>4th Floor, Above Royal Enfield Showroom, Maholi Road, Mathura Bypass, Mathura, Uttar Pradesh — 281001</div>
+      </div>
+      <div class="visit-card">
+        <div class="info-icon">📞</div>
+        <div class="val"><b>Contact</b>+91 78955 76408<br>+91 73023 54560<br>thetrunk186@gmail.com</div>
+      </div>
+    </div>
+
+    <div class="hours-card">
+      <div class="lbl" style="display:flex;align-items:center;gap:10px;"><span class="info-icon" style="width:34px;height:34px;font-size:15px;">🕐</span>Opening Hours</div>
+      <div class="hours-row"><span>Monday – Sunday</span><span>12:00 Noon – 12:00 Midnight</span></div>
+      <div class="hours-row"><span>DJ Nights</span><span>Every Fri &amp; Sat</span></div>
+      <div class="hours-row"><span>Private Cabins</span><span>By Reservation</span></div>
+    </div>
+
+    <a href="https://www.google.com/maps?q=The+Trunk+Rooftop+Mathura" target="_blank" class="btn btn-primary" style="width:100%;">📍 Get Directions on Google Maps</a>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <div class="container">
+    <p class="eyebrow" style="color:rgba(255,255,255,.6);">🧳</p>
+    <h2>Mathura's best view <em style="color:#E8935A;">is on our rooftop.</em></h2>
+    <p>Open daily, 12 noon to midnight. Walk in or book ahead for a private cabin.</p>
+    <div style="display:flex;gap:16px;margin-top:30px;flex-wrap:wrap;">
+      <a href="tel:+917895576408" class="btn btn-light">📞 Call Now</a>
+      <a href="https://wa.me/917895576408" class="btn btn-outline">💬 WhatsApp Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3>The Trunk Mathura</h3>
+        <p class="tag">Rooftop Café &amp; Restro Bar · Est. 2023</p>
+        <p>4th Floor, Above Royal Enfield Showroom, Maholi Road, Mathura Bypass, UP 281001. Open daily 12 Noon – 12 Midnight.</p>
+        <div class="soc-row">
+          <a href="#" class="soc">📷</a>
+          <a href="#" class="soc">📘</a>
+          <a href="#" class="soc">▶️</a>
+          <a href="#" class="soc">💬</a>
+        </div>
+      </div>
+      <div>
+        <h4>Navigate</h4>
+        <div class="flinks">
+          <a href="#about">About</a>
+          <a href="#menu">Menu</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#reserve">Reservations</a>
+          <a href="#visit">Visit Us</a>
+        </div>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <div class="fcontact">
+          <p>+91 78955 76408</p>
+          <p>+91 73023 54560</p>
+          <p>thetrunk186@gmail.com</p>
+          <p>4th Floor, Above Royal Enfield Showroom, Maholi Road, Mathura, UP – 281001</p>
+          <p>Open Daily: 12 Noon – 12 Midnight</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 The Trunk Mathura. All rights reserved.</span>
+      <span>Mathura, Uttar Pradesh, India · thetrunkmathura.com</span>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/917895576408" class="chat-fab" aria-label="Chat on WhatsApp">💬</a>
+
+<script>
+  // Mobile menu toggle
+  const burgerBtn = document.getElementById('burgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burgerBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+  // Menu tabs
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.menu-tabpanel');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.tab).classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
